@@ -169,3 +169,8 @@ input[type=date]{background:var(--card);border:1.5px solid var(--line);border-ra
 .flash.ok{background:var(--oksoft);color:var(--ok)}
 .flash.bad{background:var(--badsoft);color:var(--bad)}
 .hero .chip{background:rgba(255,255,255,.2);color:#fff}
+
+.support{margin-inline-start:auto;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--warnsoft);border:1px solid var(--line);padding:6px 14px;border-radius:99px;min-height:36px;display:inline-flex;align-items:center}
+.support:hover{filter:brightness(.96)}
+.coffee{background:linear-gradient(135deg,var(--warnsoft),var(--card));margin-top:14px;text-align:center}
+@media (max-width:720px){.top-in{justify-content:space-between}}

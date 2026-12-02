@@ -2,6 +2,9 @@ const ext = globalThis.browser ?? globalThis.chrome;
 const hasExt = !!(ext && ext.storage && ext.storage.local);
 const KEY = "lafzi-wrong-v1", SEEN_KEY = "lafzi-seen-v1", LOG_KEY = "lafzi-log-v1";
 const SET_KEY = "lafzi-settings-v1";
+// Optional "support the developer" link. Leave empty to hide every support prompt.
+// Example: "https://github.com/sponsors/MohamedTamer94"
+const SUPPORT_URL = "";
 const DAY = 864e5;
 // Leitner boxes: days until next review after a correct answer. Box 0 = just missed.
 const BOXES = [0, 1, 2, 4, 8, 16, 32];

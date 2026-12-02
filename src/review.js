@@ -76,6 +76,7 @@ function startSession() {
   else pool = pool.sort(() => Math.random() - 0.5);
   const all = pool.length, cap = Number(S.settings.roundSize) || 0;
   if (cap && pool.length > cap) pool = pool.slice(0, cap);
+  S.supportNow = false;
   S.session = { queue: pool.map(i => i.id), pos: 0, total: pool.length, more: all - pool.length, right: 0, wrong: 0, revealed: false, picked: "", requeued: {} };
 }
 const current = () => {
@@ -138,6 +139,19 @@ function welcomeCard(force) {
     <div class="row"><label class="small mute" for="exam0">تاريخ اختبارك (اختياري، لضبط الجدول):</label>
       <input type="date" id="exam0" data-bind="exam" value="${esc(S.settings.examDate)}">
       <span class="grow"></span><button class="btn primary" data-act="onboard">فهمت، ابدأ</button></div></section>`;
+}
+// Shown once, on the end-of-round screen, after the student has really used the extension.
+function coffeeCard() {
+  if (!SUPPORT_URL) return "";
+  const reviews = S.items.reduce((a, i) => a + i.right + (i.wrong - 1), 0);
+  if (S.supportNow === false && !S.settings.supportShown && reviews >= 5) {
+    S.supportNow = true;
+    setSetting({ supportShown: true });
+  }
+  if (!S.supportNow) return "";
+  return `<div class="card coffee"><div style="font-size:34px">☕</div><b>هل أفادتك الإضافة؟</b>
+    <p class="mute small" style="margin:4px 0 12px">الإضافة مجانية ومفتوحة المصدر وستبقى كذلك. إن أحببت دعم تطويرها فقهوة تكفي، وهذا اختياري تماماً.</p>
+    <div class="row" style="justify-content:center"><a class="btn primary" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">قهويني ☕</a><button class="btn ghost" data-act="dismissCoffee">لا، شكراً</button></div></div>`;
 }
 function backupNudge() {
   const n = S.items.length, last = S.settings.lastBackup || 0, snooze = S.settings.nudgeSnooze || 0;
@@ -231,7 +245,7 @@ function reviewView() {
     const pct = s.right + s.wrong ? Math.round(s.right / (s.right + s.wrong) * 100) : 0;
     body = `<div class="card done"><div class="big-i">${pct >= 70 ? "🏆" : "💪"}</div><h2 style="margin:8px 0">انتهت الجولة</h2>
       <div class="row" style="justify-content:center;margin:10px 0 18px"><span class="chip ok">صحيح ${ar(s.right)}</span><span class="chip bad">خطأ ${ar(s.wrong)}</span><span class="chip brand">${ar(pct)}٪</span></div>
-      <div class="row" style="justify-content:center"><button class="btn primary" data-act="again">جولة جديدة</button><button class="btn" data-act="tab" data-v="dash">الرئيسية</button></div></div>`;
+      <div class="row" style="justify-content:center"><button class="btn primary" data-act="again">جولة جديدة</button><button class="btn" data-act="tab" data-v="dash">الرئيسية</button></div></div>` + coffeeCard();
   } else {
     const done = Math.min(s.pos, s.queue.length), pct = Math.round(done / s.queue.length * 100);
     const fl = S.flash && !s.revealed ? `<div class="flash ${S.flash.k}" role="status">${esc(S.flash.t)}</div>` : "";
@@ -299,6 +313,7 @@ function settingsView() {
   <div class="card">
     <div class="setting"><div class="d"><b>نسخة احتياطية</b><span class="small mute">${st.lastBackup ? "آخر نسخة: " + new Date(st.lastBackup).toLocaleDateString("ar-EG") : "لم تأخذ نسخة بعد."} بياناتك محفوظة في هذا المتصفح فقط.</span></div>
       <div class="row"><button class="btn" data-act="export">⬇ تصدير</button><button class="btn" data-act="import">⬆ استيراد</button></div></div>
+    ${SUPPORT_URL ? `<div class="setting"><div class="d"><b>قهويني ☕</b><span class="small mute">الإضافة مجانية دائماً. إن أفادتك يمكنك دعم تطويرها، وهذا اختياري تماماً.</span></div><a class="btn" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">ادعم المشروع</a></div>` : ""}
     <div class="setting"><div class="d"><b>الخصوصية</b><span class="small mute">لا نجمع أي بيانات ولا نرسل شيئاً خارج جهازك.</span></div><a class="btn" href="privacy.html" target="_blank" rel="noopener">قراءة السياسة</a></div>
     <div class="setting"><div class="d"><b>مسح كل البيانات</b><span class="small mute">يحذف الأسئلة وسجل المراجعة نهائياً.</span></div><button class="btn danger" data-act="wipe">مسح</button></div>
   </div>
@@ -336,6 +351,7 @@ const actions = {
     render();
   },
   set: async t => { await setSetting({ [t.dataset.k]: t.dataset.v }); if (t.dataset.k === "theme") applyTheme(t.dataset.v); render(); },
+  dismissCoffee: () => { S.supportNow = null; render(); },
   clearExam: async () => { await setSetting({ examDate: "" }); render(); },
   onboard: async () => { await setSetting({ onboarded: true }); render(); },
   snooze: async () => { await setSetting({ nudgeSnooze: Date.now() + 7 * DAY }); render(); },
@@ -418,4 +434,7 @@ if (hasExt && ext.storage.onChanged) {
   });
 }
 
-load().then(render);
+load().then(() => {
+  if (SUPPORT_URL) { const a = $("#support"); a.href = SUPPORT_URL; a.hidden = false; }
+  render();
+});
