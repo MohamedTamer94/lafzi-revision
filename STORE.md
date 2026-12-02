@@ -1,0 +1,30 @@
+# Store listing & release checklist
+
+## Name
+مراجعة أخطاء اللفظي — Lafzi Mistakes Review
+
+## Short description (≤132 chars)
+يلتقط أسئلتك الخاطئة تلقائياً بعد كل اختبار ويعيدها عليك بالتكرار المتباعد.
+
+## Full description (AR)
+هل تحل اختبارات اللفظي ثم تنسى الأسئلة التي أخطأت فيها؟
+
+- التقاط تلقائي: بعد تسليم أي اختبار على المنصة تُحفظ أسئلتك الخاطئة مع الاختيارات والإجابة الصحيحة. بلا نسخ ولا لصق.
+- مراجعة ذكية: تعود إليك الأسئلة بعد ١ ثم ٢ ثم ٤ ثم ٨ ثم ١٦ ثم ٣٢ يوماً، وتُقصَّر الفترات تلقائياً إذا حددت تاريخ اختبارك.
+- تدرّب حسب النوع: تناظر لفظي، إكمال جمل، خطأ سياقي، استيعاب المقروء… أو حسب اختبار محدد.
+- ملاحظات لكل سؤال، بحث، فلاتر، وإحصاءات تقدّمك.
+- خصوصية كاملة: كل بياناتك تبقى في متصفحك، ولا نجمع أي شيء.
+
+مشروع مستقل وغير تابع للمنصة التعليمية. يعمل على hadafak-ehab.com فقط.
+
+## Permission justification (for reviewers)
+- host access `*://hadafak-ehab.com/*`: content script reads the quiz result page to extract the user's wrong questions.
+- `storage`: saves questions/settings locally. No remote code, no network requests, no analytics.
+
+## Before publishing
+- [ ] Test on real quizzes in Firefox AND Chrome (both layouts: MCQ + PARAGRAPH, several courses).
+- [ ] Screenshots (1280x800): dashboard, review card, library, settings, the green capture toast.
+- [ ] Host privacy.html at a public URL (e.g. GitHub Pages) – the stores ask for a URL.
+- [ ] Firefox: submit dist/lafzi-revision-firefox.zip at addons.mozilla.org (free). Needs the source zip if any build step is used (none here: src/ + manifests/ + build.sh).
+- [ ] Chrome: Web Store developer account (one-time ~5 USD), upload dist/lafzi-revision-chrome.zip.
+- [ ] Bump `version` in manifests/*.json for every update, then `./build.sh`.

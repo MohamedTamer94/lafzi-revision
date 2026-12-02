@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{--bg:#fff;--ink:#151a2d;--mute:#64708a;--line:#e4e8f2;--brand:#4f46e5}
+  @media (prefers-color-scheme:dark){:root{--bg:#171c2e;--ink:#eceffa;--mute:#9aa4c0;--line:#272e47;--brand:#818cf8}}
+  *{box-sizing:border-box}
+  body{width:300px;margin:0;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,"Noto Sans Arabic",Tahoma,sans-serif}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .top img{width:32px;height:32px;border-radius:9px}
+  .top b{font-size:16px}
+  .hero{border-radius:16px;padding:16px;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);margin-bottom:12px}
+  .hero .n{font-size:38px;font-weight:800;line-height:1.1}
+  .hero .s{opacity:.9;font-size:14px}
+  button{width:100%;font:inherit;font-weight:600;padding:11px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;cursor:pointer;min-height:48px}
+  button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+  #msg{margin-top:10px;min-height:1.7em;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+  <div class="top"><img src="icons/48.png" alt=""><b>مراجعة أخطاء اللفظي</b></div>
+  <div class="hero"><div class="n" id="due">…</div><div class="s">سؤال جاهز للمراجعة · <span id="total">…</span> في المكتبة</div></div>
+  <button class="primary" id="open">ابدأ المراجعة</button>
+  <button id="grab">التقط الأخطاء من هذه الصفحة</button>
+  <div id="msg" role="status">يتم الالتقاط تلقائياً بعد كل اختبار.</div>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
