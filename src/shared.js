@@ -7,7 +7,8 @@ const SET_KEY = "lafzi-settings-v1";
 const SUPPORT_URL = "";
 const DAY = 864e5;
 // Leitner boxes: days until next review after a correct answer. Box 0 = just missed.
-const BOXES = [0, 1, 2, 4, 8, 16, 32];
+// 3 correct answers in a row, each on a different day, = mastered.
+const BOXES = [0, 1, 2, 4];
 const MASTERED_BOX = BOXES.length - 1;
 
 const kv = {
@@ -56,8 +57,17 @@ function daysUntil(exam) {
 // Days until the next review after reaching `box`. If an exam date is set, intervals are
 // capped so every question comes back at least once more before the exam.
 function intervalDays(box, exam) {
-  let d = BOXES[box];
+  let d = BOXES[Math.min(box, BOXES.length - 1)];
   const left = daysUntil(exam);
   if (left) d = Math.min(d, Math.max(1, Math.floor(left / 2)));
   return d;
+}
+
+// When a question is mastered it leaves the daily pile and comes back once in the final sweep:
+// two days before the exam (or in 14 days if no exam date is set). Never sooner than tomorrow.
+function masteredDue(exam) {
+  const tomorrow = Date.now() + DAY;
+  if (!exam || daysUntil(exam) === null) return Date.now() + 14 * DAY;
+  const sweep = new Date(exam + "T00:00:00").getTime() - 2 * DAY;
+  return Math.max(sweep, tomorrow);
 }

@@ -98,9 +98,14 @@ async function grade(ok) {
       x.right++;
       if (x.due <= Date.now()) {
         x.box = Math.min(x.box + 1, MASTERED_BOX);
-        const d = intervalDays(x.box, S.settings.examDate);
-        x.due = Date.now() + d * DAY;
-        flash = { k: "ok", t: x.box >= MASTERED_BOX ? "✓ أتقنت هذا السؤال! سيعود للتثبيت بعد " + fmtDays(d) : "✓ أحسنت، سيعود بعد " + fmtDays(d) };
+        if (x.box >= MASTERED_BOX) {
+          x.due = masteredDue(S.settings.examDate);
+          flash = { k: "ok", t: "✓ أتقنت هذا السؤال! سيعود مرة أخيرة في المراجعة النهائية قبل الاختبار" };
+        } else {
+          const d = intervalDays(x.box, S.settings.examDate);
+          x.due = Date.now() + d * DAY;
+          flash = { k: "ok", t: "✓ أحسنت، سيعود بعد " + fmtDays(d) };
+        }
       } else flash = { k: "ok", t: "✓ أحسنت" };
     } else {
       x.wrong++; x.box = 0; x.due = Date.now() + 10 * 60e3;
