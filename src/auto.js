@@ -1,4 +1,4 @@
-// Runs on the LMS. Captures wrong questions when a quiz result page appears, and on demand from the popup.
+// Runs on the LMS and on Google Forms results. Captures wrong questions when a quiz result page appears, and on demand from the popup.
 (() => {
   if (window.__lafziAuto) return;
   window.__lafziAuto = true;
@@ -34,7 +34,7 @@
   }
 
   async function run() {
-    if (busy || !document.querySelector('[id^="report-question-"]')) return;
+    if (busy || !lafziReady()) return;
     busy = true;
     try {
       const probe = await lafziExtract();
@@ -47,7 +47,7 @@
       const res = await addItems(probe.items, { auto: true });
       const missing = probe.expected != null && probe.items.length < probe.expected;
       if (missing) toast(`التُقط ${ar(probe.items.length)} من ${ar(probe.expected)} خطأ`, "افتح كل الأقسام ثم اضغط أيقونة الإضافة ← «التقط من هذه الصفحة».", "warn");
-      else if (res.n > 0) toast(`✓ أُضيف ${ar(res.n)} ${res.n === 1 ? "سؤال خاطئ" : "أسئلة خاطئة"} إلى المراجعة`, breakdown(res.bySection), "ok");
+      else if (res.n > 0) toast(`✓ أُضيف ${ar(res.n)} ${res.n === 1 ? "سؤال خاطئ" : "أسئلة خاطئة"} إلى المراجعة`, breakdown(res.bySection) + (probe.unverifiable ? ` · لم يُضف ${ar(probe.unverifiable)} بلا إجابة محددة (الرجوع للنص الأصلي)` : ""), "ok");
       else toast("هذه الأسئلة محفوظة لديك مسبقاً", `${ar(res.dup + res.skipped)} سؤال، لم يُضف شيء جديد.`, "info");
     } catch (e) { /* never break the page */ }
     finally { busy = false; }

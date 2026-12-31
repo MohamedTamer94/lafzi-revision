@@ -1,8 +1,8 @@
 # مراجعة أخطاء اللفظي · Lafzi Mistakes Review
 
-إضافة متصفح (Firefox / Chrome) تلتقط أسئلتك **الخاطئة** تلقائياً بعد كل اختبار على منصة `hadafak-ehab.com`، وتعيدها عليك بنظام **التكرار المتباعد** (لايتنر) حتى تثبت.
+إضافة متصفح (Firefox / Chrome) تلتقط أسئلتك **الخاطئة** تلقائياً بعد كل اختبار على منصة `hadafak-ehab.com` أو من صفحة نتيجة نماذج Google المصحّحة (Google Forms)، وتعيدها عليك بنظام **التكرار المتباعد** (لايتنر) حتى تثبت.
 
-A browser extension that automatically captures the questions you got wrong after each quiz on `hadafak-ehab.com` and brings them back with spaced repetition. All data stays in your browser.
+A browser extension that automatically captures the questions you got wrong after each quiz on `hadafak-ehab.com` or from a graded Google Forms results page, and brings them back with spaced repetition. All data stays in your browser.
 
 > مشروع مستقل وغير تابع للمنصة التعليمية. · Independent project, not affiliated with the learning platform.
 

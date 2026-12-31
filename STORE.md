@@ -9,16 +9,17 @@
 ## Full description (AR)
 هل تحل اختبارات اللفظي ثم تنسى الأسئلة التي أخطأت فيها؟
 
-- التقاط تلقائي: بعد تسليم أي اختبار على المنصة تُحفظ أسئلتك الخاطئة مع الاختيارات والإجابة الصحيحة. بلا نسخ ولا لصق.
+- التقاط تلقائي: بعد تسليم أي اختبار على المنصة أو فتح نتيجتك في نموذج Google مصحّح تُحفظ أسئلتك الخاطئة مع الاختيارات والإجابة الصحيحة. بلا نسخ ولا لصق.
 - مراجعة ذكية: تعود إليك الأسئلة بعد يوم ثم يومين، وبعد ٣ إجابات صحيحة متتالية يصبح السؤال متقناً ويخرج من المراجعة اليومية ليعود مرة أخيرة قبل اختبارك بيومين.
 - تدرّب حسب النوع: تناظر لفظي، إكمال جمل، خطأ سياقي، استيعاب المقروء… أو حسب اختبار محدد.
 - ملاحظات لكل سؤال، بحث، فلاتر، وإحصاءات تقدّمك.
 - خصوصية كاملة: كل بياناتك تبقى في متصفحك، ولا نجمع أي شيء.
 
-مشروع مستقل وغير تابع للمنصة التعليمية. يعمل على hadafak-ehab.com فقط.
+مشروع مستقل وغير تابع للمنصة التعليمية. يعمل على hadafak-ehab.com وصفحات نتائج نماذج Google فقط.
 
 ## Permission justification (for reviewers)
 - host access `*://hadafak-ehab.com/*`: content script reads the quiz result page to extract the user's wrong questions.
+- host access `*://docs.google.com/forms/*`: content script reads a graded Google Forms results page (only when scores are shown) to extract the user's wrong questions. Nothing is sent anywhere.
 - `storage`: saves questions/settings locally. No remote code, no network requests, no analytics.
 
 ## Before publishing
